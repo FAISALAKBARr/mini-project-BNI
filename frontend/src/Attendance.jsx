@@ -4,6 +4,9 @@ import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/compo
 import {Button} from "@/components/ui/button.jsx";
 import {useNow} from "@/hooks/use-now.js";
 import AttendanceMap from "@/AttendanceMap.jsx";
+import {useGeolocation} from "@/hooks/use-geolocation.js";
+import {distanceMeters} from "@/lib/geo.js";
+import { Badge } from "@/components/ui/badge.jsx";
 
 const API = "http://localhost:8080/api/attendance";
 

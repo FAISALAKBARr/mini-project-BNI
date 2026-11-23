@@ -1,4 +1,4 @@
-import {CircleMarker, MapContainer, TileLayer, useMap} from "react-leaflet";
+import {Circle, CircleMarker, MapContainer, TileLayer, useMap} from "react-leaflet";
 import {useEffect, useRef} from "react";
 import "leaflet/dist/leaflet.css"
 
@@ -33,7 +33,10 @@ export default function AttendanceMap({ office, radius, user, inside }) {
             {/* posisi pegawai: biru kalau di dalam radius, merah kalau di luar; lingkaran tipis = akurasi GPS */}
             {user && (
                 <>
-                    <Circle center={[user.lat, user.lng]} radius={user.accuracy} pathOptions={{ color: "#2563eb", weight: 1, fillOpacity: 0.08 }} />
+                    {/*<Circle center={[user.lat, user.lng]} radius={user.accuracy} pathOptions={{ color: "#2563eb", weight: 1, fillOpacity: 0.08 }} />*/}
+                    {user && user.accuracy > 100 && (
+                        <Circle center={[user.lat, user.lng]} radius={user.accuracy} pathOptions={{ color: "#2563eb", weight: 1, fillOpacity: 0.08 }} />
+                    )}
                     <CircleMarker center={[user.lat, user.lng]} radius={7} pathOptions={{ color: inside ? "#2563eb" : "#dc2626", fillOpacity: 0.9 }} />
                 </>
             )}

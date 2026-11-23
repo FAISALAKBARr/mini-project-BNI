@@ -1,7 +1,7 @@
 package org.example.util;
 
 public class GeoUtils {
-    private static final double EARTH_RADIUS_METERS = 6_371_000.0;
+    private static final double EARTH_RADIUS_METERS = 6_371_000.0; //jari-jari bumi dalam meter
 
     private GeoUtils(){}
     // Jarak dua titik koordinat (derajat) dalam meter, memakai rumus Haversine.

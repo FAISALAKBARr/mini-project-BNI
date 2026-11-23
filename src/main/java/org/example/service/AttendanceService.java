@@ -193,7 +193,7 @@ public class AttendanceService {
 
         Pageable pageable = PageRequest.of(
                 Math.max(page, 0),
-                Math.min(Math.max(size, 1), MAX_PAGE_SIZE),
+                Math.clamp(size, 1, MAX_PAGE_SIZE),
                 Sort.by(Sort.Order.desc("workDate"), Sort.Order.asc("checkInAt")));
 
         Page<Attendance> result = (userId == null)

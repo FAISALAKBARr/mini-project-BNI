@@ -6,7 +6,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.stereotype.Component;
 
 @Component
-@ConfigurationProperties(prefix = "attendance")
+@ConfigurationProperties(prefix = "attendance") //membaca konfigurasi radius tersebut.
 @Getter
 @Setter
 public class AttendanceProperties {
