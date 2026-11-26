@@ -6,9 +6,7 @@ import org.example.dto.UserDTO;
 import org.example.entity.Role;
 import org.example.entity.User;
 import org.example.exception.ApiException;
-import org.example.repository.AttendanceRepository;
-import org.example.repository.RoleRepository;
-import org.example.repository.UserRepository;
+import org.example.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -31,6 +29,12 @@ public class UserService {
 
     @Autowired
     private AttendanceRepository attendanceRepository;
+
+    @Autowired
+    private AttendanceArchiveRepository archiveRepository;
+
+    @Autowired
+    private AttendanceSummaryRepository summaryRepository;
 
     public List<UserDTO> getAllUsers() {
         return userRepository.findAll().stream()
@@ -124,9 +128,10 @@ public class UserService {
             throw new ApiException(HttpStatus.BAD_REQUEST, "Tidak bisa menghapus akun yang sedang dipakai login");
         }
 
-        if (attendanceRepository.existsByUserId(id)) {
-            throw new ApiException(HttpStatus.CONFLICT,
-                    "User punya riwayat absensi, tidak bisa dihapus");
+        if (attendanceRepository.existsByUserId(id)
+                || archiveRepository.existsByUserId(id)
+                || summaryRepository.existsByUserId(id)) {
+            throw new ApiException(HttpStatus.CONFLICT, "User punya riwayat absensi, tidak bisa dihapus");
         }
 
         userRepository.delete(target);

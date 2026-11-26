@@ -15,6 +15,7 @@ public class AttendanceProperties {
     private String workStartTime = "07:30";
     private Office office = new Office();
     private Checkin checkin = new Checkin();
+    private Archive archive = new Archive();
 
     @Getter
     @Setter
@@ -32,6 +33,14 @@ public class AttendanceProperties {
         private String opensAt = "00:01";
         private int toleranceMinutes = 30;
         private String closeTime = "17.00";
+    }
+
+    @Getter
+    @Setter
+    public static class Archive{
+        private boolean enabled = true;
+        private int retentionMonths = 12;
+        private String cron = "0 30 2 * * *";
     }
 
 }

@@ -1,0 +1,37 @@
+/* Penanda posisi pegawai: titik dengan gelombang yang berdenyut */
+.user-marker { position: relative; width: 24px; height: 24px; }
+.user-marker .ring {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: var(--c); opacity: 0.5;
+    animation: user-ripple 1.8s ease-out infinite;
+}
+.user-marker .core {
+    position: absolute; inset: 6px; border-radius: 50%;
+    background: var(--c); border: 2px solid #fff;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.45);
+}
+.user-marker.inside { --c: #2563eb; }   /* di dalam radius */
+.user-marker.outside { --c: #dc2626; }  /* di luar radius */
+
+@keyframes user-ripple {
+    0% { transform: scale(0.45); opacity: 0.65; }
+    100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* Penanda kantor: lencana gedung yang melayang pelan */
+.office-pin {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: #16a34a; border: 3px solid #fff;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+    animation: office-float 2.2s ease-in-out infinite;
+}
+@keyframes office-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+/* Hormati pengguna yang mematikan animasi di sistem operasinya */
+@media (prefers-reduced-motion: reduce) {
+    .user-marker .ring, .office-pin { animation: none; }
+}

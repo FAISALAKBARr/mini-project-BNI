@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import {Routes, Route, Navigate, data} from "react-router-dom";
+import {Routes, Route, Navigate} from "react-router-dom";
 import Layout from "./Layout.jsx";
 import Login from "./Login.jsx";
 import Dashboard from "./Dashboard.jsx";
@@ -7,6 +7,8 @@ import UserList from "./UserList.jsx";
 import RoleList from "./RoleList.jsx";
 import {Card, CardContent, CardHeader, CardTitle} from "@/components/ui/card.jsx";
 import Attendance from "@/Attendance.jsx";
+import AttendanceAdmin from "@/AttendanceAdmin.jsx";
+import AttendanceSummary from "@/AttendanceSummary.jsx";
 
 // function Greeting({ name }){
 //   return <h2>Halo, {name}</h2>
@@ -57,6 +59,8 @@ function App(){
               <Route path="/master/role" element={<RoleList user={user} />} />
               <Route path="/transaksi" element={<Placeholder title="Transaksi" />} />
               <Route path="/absensi" element={<Attendance user={user} />} />
+              <Route path="/admin/absensi" element={<AttendanceAdmin user={user} />} />
+              <Route path="/admin/rekap-absensi" element={<AttendanceSummary user={user} />} />
           </Route>
 
           <Route path="*" element={<Navigate to={user ? "/dashboard" : "/login"} />} />

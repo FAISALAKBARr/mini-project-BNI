@@ -3,10 +3,12 @@ package org.example.config;
 import org.example.service.AttendanceSchedule;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 import java.time.LocalTime;
 import java.time.ZoneId;
 
+@EnableScheduling
 @Configuration
 public class AttendanceConfig {
 
