@@ -149,7 +149,7 @@ function Attendance({ user }) {
                     <Row label="Check-in">
                         {hhmm(record?.checkInAt)}{" "}
                         {record && (
-                            <Badge variant={record.checkInStatus === "LATE" ? "destructive" : "secondary"}>
+                            <Badge variant={record.checkInStatus === "LATE" ? "destructive" : "ijo"}>
                                 {record.checkInStatus === "LATE" ? "Terlambat" : "Tepat waktu"}
                             </Badge>
                         )}

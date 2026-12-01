@@ -35,7 +35,7 @@ function Login({onLoginSuccess}) {
 
             const data = await response.json();
             onLoginSuccess(data);
-            navigate('/dashboard');
+            navigate('/absensi');
         } catch (error) {
             setMessage('Tidak bisa terhubung ke server');
         }

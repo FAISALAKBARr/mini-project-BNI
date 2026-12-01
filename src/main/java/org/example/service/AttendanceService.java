@@ -265,7 +265,7 @@ public class AttendanceService {
 
     private User findUser(String username) {
         return userRepository.findByUsername(username)
-                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Akun tidak ditemukan, silakan login ulang"));
+                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Akun tidak ditemukan, silahkan login ulang"));
     }
 
     private AttendanceDTO toDto(Attendance a) {

@@ -94,7 +94,7 @@ function AttendanceAdmin({ user }) {
                         <div className="flex flex-col gap-2">
                             <Label>Pegawai</Label>
                             <Select value={draft.userId} onValueChange={(v) => setDraft({ ...draft, userId: v })}>
-                                <SelectTrigger className="w-48">
+                                <SelectTrigger className="w-full sm:w-48">
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -108,7 +108,7 @@ function AttendanceAdmin({ user }) {
                         <div className="flex flex-col gap-2">
                             <Label>Sumber data</Label>
                             <Select value={draft.source} onValueChange={(v) => setDraft({ ...draft, source: v })}>
-                                <SelectTrigger className="w-40">
+                                <SelectTrigger className="w-full sm:w-40">
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -172,7 +172,7 @@ function AttendanceAdmin({ user }) {
                                     <TableCell>{a.username}</TableCell>
                                     <TableCell>{hhmm(a.checkInAt)}</TableCell>
                                     <TableCell>
-                                        <Badge variant={a.checkInStatus === "LATE" ? "destructive" : "secondary"}>
+                                        <Badge variant={a.checkInStatus === "LATE" ? "destructive" : "ijo"}>
                                             {a.checkInStatus === "LATE" ? "Terlambat" : "Tepat waktu"}
                                         </Badge>
                                     </TableCell>

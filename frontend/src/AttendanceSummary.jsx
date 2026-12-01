@@ -22,7 +22,7 @@ function AttendanceSummary({ user }) {
         fetch(`${API}/summary?month=${month}`, { headers: { Authorization: `Bearer ${user.token}` } })
             .then(async (res) => {
                 if (res.status === 403) throw new Error("Halaman ini hanya untuk ADMIN.");
-                if (res.status === 401) throw new Error("Sesi login berakhir. Silakan login ulang.");
+                if (res.status === 401) throw new Error("Sesi login berakhir. Silahkan login ulang.");
                 if (!res.ok) throw new Error((await res.text()) || "Gagal memuat rekap.");
                 return res.json();
             })

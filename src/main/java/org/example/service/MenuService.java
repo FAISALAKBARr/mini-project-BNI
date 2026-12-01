@@ -24,7 +24,7 @@ public class MenuService {
 
     public List<MenuDTO> getMenusForUsername(String username) {
         User user = userRepository.findByUsername(username)
-                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Akun tidak ditemukan, silakan login ulang"));
+                .orElseThrow(() -> new ApiException(HttpStatus.UNAUTHORIZED, "Akun tidak ditemukan, silahkan login ulang"));
 
         if (user.getRole() == null){
             return List.of();
@@ -34,7 +34,7 @@ public class MenuService {
     }
 
     public List<MenuDTO> getMenusByRole(Long roleId) {
-        List<Menu> menus = menuRepository.findByRoleId(roleId);
+        List<Menu> menus = menuRepository.findVisibleForRole(roleId);
         return menus.stream()
                 .map(m -> new MenuDTO(
                         m.getId(),

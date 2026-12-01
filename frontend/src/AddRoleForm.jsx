@@ -23,7 +23,7 @@ function AddRoleForm({ token, onCreated }) {
                 body: JSON.stringify({ name }),
             });
 
-            if (!response.ok) {
+            if (!response.ok) { // response.ok -> properti yg bernilai boolean
                 const errorText = await response.text();
                 setMessage(errorText || 'Gagal menambah role');
                 return;
