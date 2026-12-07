@@ -1,6 +1,7 @@
 package org.example.controller;
 
 import org.example.dto.CreateUserRequest;
+import org.example.dto.SetActiveRequest;
 import org.example.dto.UpdateUserRequest;
 import org.example.dto.UserDTO;
 import org.example.service.UserService;
@@ -38,6 +39,11 @@ public class UserController {
     public ResponseEntity<Void> deleteUser(@PathVariable Long id, Authentication authentication) {
         userService.deleteUser(id, authentication.getName());
         return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{id}/active")
+    public UserDTO setActive(@PathVariable Long id, @RequestBody SetActiveRequest request, Authentication authentication) {
+        return userService.setActive(id, request.getActive(), authentication.getName());
     }
 }
 

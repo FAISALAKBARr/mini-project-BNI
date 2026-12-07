@@ -1,5 +1,6 @@
 package org.example.service;
 
+import org.example.config.SystemRoles;
 import org.example.dto.CreateRoleRequest;
 import org.example.entity.Role;
 import org.example.exception.ApiException;
@@ -58,6 +59,10 @@ public class RoleService {
             }
         });
 
+        if (SystemRoles.ADMIN.equals(role.getName()) && !SystemRoles.ADMIN.equals(name)) {
+            throw new ApiException(HttpStatus.CONFLICT, "Role ADMIN adalah role sistem, namanya tidak boleh diubah");
+        }
+
         role.setName(name);
         return roleRepository.save(role);
     }
@@ -65,6 +70,10 @@ public class RoleService {
     public void deleteRole(Long id) {
         Role role = roleRepository.findById(id)
                 .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "Role tidak ditemukan"));
+
+        if (SystemRoles.ADMIN.equals(role.getName())) {
+            throw new ApiException(HttpStatus.CONFLICT, "Role ADMIN adalah role sistem, tidak boleh dihapus");
+        }
 
         if (userRepository.existsByRoleId(id)) {
             throw new ApiException(HttpStatus.CONFLICT, "Role masih dipakai oleh user, tidak bisa dihapus");

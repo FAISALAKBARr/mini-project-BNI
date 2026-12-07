@@ -8,6 +8,7 @@ import org.example.entity.User;
 import org.example.exception.ApiException;
 import org.example.repository.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -37,11 +38,12 @@ public class UserService {
     private AttendanceSummaryRepository summaryRepository;
 
     public List<UserDTO> getAllUsers() {
-        return userRepository.findAll().stream()
+        return userRepository.findAll(Sort.by("id")).stream()
                 .map(u -> new UserDTO(
                         u.getId(),
                         u.getUsername(),
-                        u.getRole() !=null ? u.getRole().getName() : "-"
+                        u.getRole() !=null ? u.getRole().getName() : "-",
+                        u.isActive()
                 ))
                 .collect(Collectors.toList());
     }
@@ -74,7 +76,7 @@ public class UserService {
         user.setRole(role);
 
         User saved = userRepository.save(user);
-        return new UserDTO(saved.getId(), saved.getUsername(), role.getName());
+        return new UserDTO(saved.getId(), saved.getUsername(), role.getName(), saved.isActive());
     }
 
     public UserDTO updateUser(Long id, UpdateUserRequest request, String currentUsername){
@@ -103,6 +105,11 @@ public class UserService {
             throw new ApiException(HttpStatus.BAD_REQUEST, "Tidak bisa mengubah role akun yang sedang dipakai login");
         }
 
+        // Sesi lama harus dicabut kalau identitas atau hak akses berubah
+        boolean revokeSessions = !newUsername.equals(user.getUsername())
+                || !role.getName().equals(user.getRole().getName())
+                || (request.getPassword() != null && !request.getPassword().isBlank());
+
         user.setUsername(newUsername);
         user.setRole(role);
 
@@ -114,8 +121,12 @@ public class UserService {
             user.setPassword(passwordEncoder.encode(request.getPassword()));
         }
 
+        if (revokeSessions) {
+            user.setTokenVersion(user.getTokenVersion() + 1);
+        }
+
         User saved = userRepository.save(user);
-        return new UserDTO(saved.getId(), saved.getUsername(), role.getName());
+        return new UserDTO(saved.getId(), saved.getUsername(), role.getName(), saved.isActive());
     }
     //isSelf sengaja dihitung di baris paling awal, sebelum user.setUsername(...) dipanggil — supaya perbandingannya selalu memakai username asli target sebelum diedit dalam request ini, dibandingkan dengan username di token (currentUsername). Kalau dihitung belakangan, perbandingan itu bisa salah pas kasusnya justru "ganti username milik sendiri".
     //
@@ -135,6 +146,28 @@ public class UserService {
         }
 
         userRepository.delete(target);
+    }
+
+    public UserDTO setActive(Long id, Boolean active, String currentUsername) {
+        if (active == null) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Field 'active' wajib diisi (true atau false)");
+        }
+
+        User target = userRepository.findById(id)
+                .orElseThrow(() -> new ApiException(HttpStatus.NOT_FOUND, "User tidak ditemukan"));
+
+        if (!active && target.getUsername().equals(currentUsername)) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Tidak bisa menonaktifkan akun yang sedang dipakai login");
+        }
+
+        if (target.isActive() != active) {
+            target.setActive(active);
+            if (!active) {
+                target.setTokenVersion(target.getTokenVersion() + 1); // semua token user ini langsung ditolak
+            }
+            target = userRepository.save(target);
+        }
+        return new UserDTO(target.getId(), target.getUsername(), target.getRole().getName(), target.isActive());
     }
 }
 
