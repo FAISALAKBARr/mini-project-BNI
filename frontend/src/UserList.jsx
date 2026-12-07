@@ -12,6 +12,7 @@ import {
 import {Button} from "@/components/ui/button.jsx";
 import {Badge} from "@/components/ui/badge.jsx";
 import EditUserDialog from "@/EditUserDialog.jsx";
+import UserStatusToggle from "@/UserStatusToggle.jsx";
 
 function UserList({ user }) {
     const [users, setUsers] = useState([]);
@@ -20,14 +21,17 @@ function UserList({ user }) {
     const [actionError, setActionError] = useState('');
 
     useEffect(() => {
-        fetch('http://localhost:8080/api/users', {
+        fetch('/api/users', {
             headers: {
                 Authorization: `Bearer ${user.token}`,
             },
         })
             .then((res) => {
+                if (res.status === 401) {
+                    throw new Error('Sesi login berakhir. Silakan login ulang.');
+                }
                 if (res.status === 403) {
-                    throw new Error('Kamu tidak punya akses ke halaman ini (atau sesi login sudah berakhir).');
+                    throw new Error('Kamu tidak punya akses ke halaman ini.');
                 }
                 if (!res.ok) {
                     throw new Error('Gagal memuat data user.');
@@ -53,11 +57,10 @@ function UserList({ user }) {
     };
 
     const handleDelete = async (target) => {
-        if (!window.confirm(`Hapus user "${target.username}"?`)) return;
 
         setActionError('');
         try {
-            const response = await fetch(`http://localhost:8080/api/users/${target.id}`,{
+            const response = await fetch(`/api/users/${target.id}`,{
                 method: 'DELETE',
                 headers: { Authorization: `Bearer ${user.token}` },
             });
@@ -101,6 +104,7 @@ function UserList({ user }) {
                                 <TableHead>ID</TableHead>
                                 <TableHead>Username</TableHead>
                                 <TableHead>Role</TableHead>
+                                <TableHead>Status</TableHead>
                                 <TableHead className="text-right">Aksi</TableHead>
                             </TableRow>
                         </TableHeader>
@@ -112,8 +116,33 @@ function UserList({ user }) {
                                     <TableCell>
                                         <Badge variant="secondary">{u.role}</Badge>
                                     </TableCell>
+                                    <TableCell>
+                                        <Badge variant={u.active ? "ijo" : "destructive"}>{u.active ? "Aktif" : "Nonaktif"}</Badge>
+                                    </TableCell>
                                     <TableCell className="text-right">
                                         <div className="flex items-center justify-end gap-2">
+                                            {/*<AlertDialog>*/}
+                                            {/*    <AlertDialogTrigger render={<Button variant="destructive" size="sm">Hapus</Button>}/>*/}
+                                            {/*    <AlertDialogContent>*/}
+                                            {/*        <AlertDialogHeader>*/}
+                                            {/*            <AlertDialogTitle>*/}
+                                            {/*                Hapus user "{u.username}"?*/}
+                                            {/*            </AlertDialogTitle>*/}
+                                            {/*            <AlertDialogDescription>*/}
+                                            {/*                Tindakan ini tidak bisa dibatalkan. User akan dihapus permanen dari database.*/}
+                                            {/*            </AlertDialogDescription>*/}
+                                            {/*        </AlertDialogHeader>*/}
+                                            {/*        <AlertDialogFooter>*/}
+                                            {/*            <AlertDialogCancel>Batal</AlertDialogCancel>*/}
+                                            {/*            <AlertDialogAction onClick={() => handleDelete(u)}>*/}
+                                            {/*                Hapus*/}
+                                            {/*            </AlertDialogAction>*/}
+                                            {/*        </AlertDialogFooter>*/}
+                                            {/*    </AlertDialogContent>*/}
+                                            {/*</AlertDialog>*/}
+                                            {u.username !== user.username && (
+                                                <UserStatusToggle target={u} token={user.token} onChanged={handleUpdated} onError={setActionError} />
+                                            )}
                                             <EditUserDialog targetUser={u} currentUsername={user.username} token={user.token} onUpdated={handleUpdated} />
                                             {u.username === user.username ? (
                                                 <span className="text-sm text-muted-foreground italic">

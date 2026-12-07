@@ -8,7 +8,7 @@ import {useGeolocation} from "@/hooks/use-geolocation.js";
 import {distanceMeters} from "@/lib/geo.js";
 import { Badge } from "@/components/ui/badge.jsx";
 
-const API = "http://localhost:8080/api/attendance";
+const API = "/api/attendance";
 
 // Backend mengirim jam dalam zona kantor ("2026-10-05T08:10:00+07:00"), jadi HH:mm diambil langsung dari teksnya.
 const hhmm = (iso) => (iso ? iso.substring(11, 16) : "-");

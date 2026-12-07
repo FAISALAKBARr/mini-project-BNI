@@ -14,6 +14,10 @@ target/
 *.iml
 *.ipr
 
+*.local.ps1
+config/application-dev.properties
+.env
+
 ### Eclipse ###
 .apt_generated
 .classpath

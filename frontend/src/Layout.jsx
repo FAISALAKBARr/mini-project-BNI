@@ -360,7 +360,7 @@ function Layout({ user, onLogout }) {
     const navigate = useNavigate();
 
     useEffect(() => {
-        fetch("http://localhost:8080/api/menus/me", {
+        fetch("/api/menus/me", {
             headers: { Authorization: `Bearer ${user.token}` },
         })
             .then((res) => {

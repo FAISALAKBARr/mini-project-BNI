@@ -7,7 +7,7 @@ import {Input} from "@/components/ui/input.jsx";
 import {Badge} from "@/components/ui/badge";
 import {Button} from "@/components/ui/button.jsx";
 
-const API = "http://localhost:8080/api";
+const API = "/api";
 const PAGE_SIZE = 20;
 
 // Backend mengirim waktu dalam zona kantor ("2026-10-05T08:10:00+07:00"), jadi bagian teksnya bisa diambil langsung.

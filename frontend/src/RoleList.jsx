@@ -19,7 +19,7 @@ function RoleList({ user }) {
     const [actionError, setActionError] = useState('');
 
     useEffect(() => {
-        fetch('http://localhost:8080/api/roles', {
+        fetch('/api/roles', {
             headers: {Authorization: `Bearer ${user.token}`},
         })
             .then((res) => {
@@ -49,7 +49,7 @@ function RoleList({ user }) {
 
         setActionError('');
         try{
-            const response = await fetch(`http://localhost:8080/api/roles/${target.id}`, {
+            const response = await fetch(`/api/roles/${target.id}`, {
                 method: 'DELETE',
                 headers: { Authorization: `Bearer ${user.token}`},
             });

@@ -5,7 +5,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-const API = "http://localhost:8080/api/admin/attendance";
+const API = "/api/admin/attendance";
 
 const formatDuration = (minutes) => `${Math.floor(minutes / 60)} jam ${minutes % 60} menit`;
 const currentMonth = () => new Date().toLocaleDateString("en-CA").substring(0, 7); // "2026-10"

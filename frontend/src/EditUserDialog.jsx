@@ -35,7 +35,7 @@ function EditUserDialog({ targetUser, currentUsername, token, onUpdated}) {
     // Ambil daftar role cuma pas dialog ini dibuka -- bukan tiap baris tabel ikut fetch sendiri-sendiri
     useEffect(() => {
         if (!open) return;
-        fetch('http://localhost:8080/api/roles', {
+        fetch('/api/roles', {
             headers: { Authorization: `Bearer ${token}` },
         })
             .then((res) => res.json())
@@ -48,7 +48,7 @@ function EditUserDialog({ targetUser, currentUsername, token, onUpdated}) {
         setSubmitting(true);
 
         try {
-            const response = await fetch(`http://localhost:8080/api/users/${targetUser.id}`, {
+            const response = await fetch(`/api/users/${targetUser.id}`, {
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',

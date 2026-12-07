@@ -14,7 +14,7 @@ function AddRoleForm({ token, onCreated }) {
         setSubmitting(true);
 
         try {
-            const response = await fetch('http://localhost:8080/api/roles', {
+            const response = await fetch('/api/roles', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',

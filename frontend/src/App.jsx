@@ -10,14 +10,6 @@ import Attendance from "@/Attendance.jsx";
 import AttendanceAdmin from "@/AttendanceAdmin.jsx";
 import AttendanceSummary from "@/AttendanceSummary.jsx";
 
-// function Greeting({ name }){
-//   return <h2>Halo, {name}</h2>
-// }
-//
-// function Behavior({perlakuan}){
-//   return <h1>Mari {perlakuan}</h1>
-// }
-
 // Halaman sementara, nanti diganti halaman asli satu per satu
 function Placeholder({ title }) {
     return (
@@ -34,17 +26,24 @@ function Placeholder({ title }) {
 
 function App(){
     const [user, setUser] = useState(()=>{
-        const stored = localStorage.getItem('user');
+        const stored = sessionStorage.getItem('user');
         return stored ? JSON.parse(stored) : null;
     });
 
     const handleLoginSuccess = (data) => {
-        localStorage.setItem('user', JSON.stringify(data));
+        sessionStorage.setItem('user', JSON.stringify(data));
         setUser(data);
     };
 
     const handleLogout = () => {
-        localStorage.removeItem('user');
+        // Cabut sesi di server. Hasilnya tidak ditunggu, supaya logout lokal tetap jalan walau server tidak terjangkau.
+        if (user?.token) {
+            fetch('/api/auth/logout', {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${user.token}` },
+            }).catch(() => {});
+        }
+        sessionStorage.removeItem('user');
         setUser(null);
     };
 

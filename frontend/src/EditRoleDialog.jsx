@@ -31,7 +31,7 @@ function EditRoleDialog({role, token, onUpdated}) {
         setSubmitting(true);
 
         try {
-            const response = await fetch(`http://localhost:8080/api/roles/${role.id}`,{
+            const response = await fetch(`/api/roles/${role.id}`,{
                 method: 'PUT',
                 headers: {
                     'Content-Type': 'application/json',
