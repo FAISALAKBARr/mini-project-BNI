@@ -45,7 +45,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
 //                );
 //                SecurityContextHolder.getContext().setAuthentication(authToken); // nyimpen Authentication ke SecurityContext
 //            }
-            authenticate(authHeader.substring(7));
+            authenticate(authHeader.substring(7)); //dipersingkat, artinya
         }
         filterChain.doFilter(request, response); //request dilanjutkan ke filter berikutnya dalam rantai filter.
     }
@@ -65,15 +65,20 @@ public class JwtAuthFilter extends OncePerRequestFilter {
             return; // user dihapus, username berubah, akun dinonaktifkan, atau tidak punya role
         }
 
-        Integer tokenVersion = claims.get(JwtUtil.CLAIM_VERSION, Integer.class);
+//      mengelola pencabutan sesi.
+        Integer tokenVersion = claims.get(JwtUtil.CLAIM_VERSION, Integer.class); //Integer.class meminta nilai claim ver dan mengonversinya ke tipe Integer
         if (tokenVersion == null || tokenVersion != user.getTokenVersion()) {
-            return; // sesi sudah dicabut (logout, ganti password/role/username)
+            return;
+            // sesi sudah dicabut (logout, ganti password/role/username)
         }
 
         // Role selalu dari database, bukan dari token, sehingga perubahan role langsung berlaku.
         List<SimpleGrantedAuthority> authorities =
                 List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().getName()));
-        SecurityContextHolder.getContext().setAuthentication(
-                new UsernamePasswordAuthenticationToken(user.getUsername(), null, authorities));
+        SecurityContextHolder.getContext().setAuthentication( //Menyimpan Authentication ke SecurityContext. SecurityContextHolder = class Spring Security yang menyediakan akses ke SecurityContext
+                new UsernamePasswordAuthenticationToken(user.getUsername(), null, authorities)); //ini objek yang disimpan di SecurityContext
+        // constructor menerima 3 parameter: principal, credentials, authorities. class iki representasikan authority atau hak akses user soko Spring Security. ROLE_ soale nganggo .hasRole("ADMIN")
     }
 }
+
+// Perbaikan yang sekarang: Objek UsernamePasswordAuthenticationToken memang dibuat, tapi tidak disimpan ke variabel bernama authToken. Objek tersebut langsung dikirim sebagai parameter ke method setAuthentication().

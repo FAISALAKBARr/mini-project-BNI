@@ -33,7 +33,7 @@ public class JwtUtil {
 
     private SecretKey getSigningKey() {
         return Keys.hmacShaKeyFor(secretKeyString.getBytes());
-    } //mengubah String menjadi array byte.
+    } //mengubah String menjadi array byte (getBytes()), lalu ubah ke objek SecretKey (Keys.hmacShaKeyFor()).
 
 //    /**
 //     * @param tokenVersion nomor sesi user saat ini (kolom users.token_version). Kalau nomor itu dinaikkan di database,
@@ -46,11 +46,11 @@ public class JwtUtil {
                 .claim(CLAIM_VERSION, tokenVersion)
                 .setIssuedAt(new Date()) // Waktu ketika token dibuat. new Date() menghasil objek tanggal dan waktu bray.
                 .setExpiration(new Date(System.currentTimeMillis() + EXPIRATION_MS))
-                .signWith(getSigningKey()) //Memberikan tanda tangan digital pada token menggunakan secret key.
+                .signWith(getSigningKey()) //Memberikan tanda tangan digital pada token menggunakan secret key yang dihitung dengan HMAC.
                 .compact(); // Menyelesaikan proses pembuatan JWT dan menghasilkan token (String).
     }
 
-//    Memeriksa tanda tangan dan masa berlaku, lalu mengembalikan isi token. Melempar JwtException kalau tidak sah.
+//    Memverifikasi dan membaca JWT, yakni Memeriksa tanda tangan dan masa berlaku (expiration), lalu mengembalikan isi token. Melempar JwtException kalau tidak sah.
     public Claims parseClaims(String token) {
         return Jwts.parserBuilder().setSigningKey(getSigningKey()).build().parseClaimsJws(token).getBody();
     }
